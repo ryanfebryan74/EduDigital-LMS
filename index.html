@@ -631,6 +631,52 @@ html:not(:fullscreen) #lms.framed::-webkit-scrollbar{display:none}
 @media(min-width:769px){#lms .l9w.wide{max-width:480px}#lms .rgf{margin-top:8px}}
 @media(max-width:768px){#lms .rgf{grid-template-columns:minmax(0,1fr)}}
 #lms .rgn{margin:0;font-size:11.5px;color:#B45309;text-align:center}
+/* V20: banner HP dengan logo, dua kolom agar tidak bertumpuk */
+@media(max-width:768px){
+#lms .hero3{display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:14px;align-items:center;padding:16px;transform:none}
+#lms .hero3 .sw,#lms .hero3 .pt,#lms .hero3:before,#lms .hb small.dt{display:none}
+#lms .hb{grid-column:1;grid-row:1;min-width:0}
+#lms .bg2{max-width:100%;font-size:11px;padding:3px 10px 3px 8px}
+#lms .hb h2{font-size:16px;line-height:1.3;margin:8px 0 4px}
+#lms .ty{font-size:12px;line-height:1.45;margin:0;min-height:2.9em;white-space:normal}
+#lms .hs{grid-column:2;grid-row:1;position:relative;inset:auto;width:68px;height:auto;margin:0}
+#lms .hs .ob{display:none}
+#lms .hs .o1{display:block;position:relative;inset:auto;width:64px;margin:0 auto;transform:none;animation:obin .7s cubic-bezier(.2,1.3,.4,1) backwards}
+#lms .hs .o1 svg{width:64px;height:auto}
+}
+@keyframes obin{from{opacity:0;scale:.3;rotate:-120deg}}
+@media(prefers-reduced-motion:reduce){#lms .hs .o1,#lms .hs .o1>.fl{animation:none}}
+/* V23: progres bulat */
+#lms .rg2{position:absolute;right:3%;top:50%;width:136px;height:136px;margin-top:-68px;border-radius:50%;animation:rgin .8s cubic-bezier(.2,1.3,.4,1) backwards}
+#lms .rg2 svg{width:100%;height:100%;display:block;overflow:visible}
+#lms .rg2 .arc{transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px rgba(255,213,79,.9))}
+#lms .rg2 .orb2{transform-origin:50px 50px;animation:spin 16s linear infinite}
+#lms .rg2>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#lms .rg2 b{font-size:27px;color:#fff;text-shadow:0 0 14px rgba(255,213,79,.7);font-variant-numeric:tabular-nums}
+#lms .rg2 small{font-size:10px;color:rgba(255,255,255,.85);margin-top:2px}
+@keyframes rgin{from{opacity:0;scale:.5;rotate:-90deg}}
+@media(max-width:768px){
+#lms .hero3{grid-template-columns:minmax(0,1fr) 92px;column-gap:12px;padding:22px 14px 18px}
+#lms .hero3 .hs{align-self:center;margin:0;width:92px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#lms .hero3 .hs .o1{width:46px}#lms .hero3 .hs .o1 svg{width:46px}
+#lms .hero3 .rg2{position:relative;right:auto;top:auto;margin:0;width:88px;height:88px}
+#lms .rg2 b{font-size:20px}#lms .rg2 small{font-size:8.5px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){#lms .rg2,#lms .rg2 .orb2{animation:none}}
+/* V24: latar banner bergerak khusus HP */
+@media(max-width:768px){
+#lms .hero3:before{display:block;content:"";position:absolute;inset:auto 0 0 0;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 0 120 0 180 30S300 60 360 30V60H0Z' fill='%23ffffff' fill-opacity='.13'/%3E%3C/svg%3E") 0 0/360px 60px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 60 120 60 180 30S300 0 360 30V60H0Z' fill='%23ffffff' fill-opacity='.10'/%3E%3C/svg%3E") 0 8px/360px 60px repeat-x;-webkit-mask-image:none;mask-image:none;animation:wvm 9s linear infinite;pointer-events:none}
+#lms .hero3:after{content:"";position:absolute;inset:auto;left:-60px;top:-90px;right:auto;bottom:auto;width:240px;height:240px;z-index:0;border-radius:50%;background:radial-gradient(circle,rgba(124,240,168,.42),transparent 65%);animation:aur2 8s ease-in-out infinite alternate;pointer-events:none}
+#lms .hero3 .pt{display:block;z-index:0}
+#lms .hero3 .pt i{width:7px;height:7px;top:auto!important;bottom:-10px;background:rgba(255,255,255,.75);box-shadow:0 0 10px 2px rgba(255,255,255,.55);animation:bbl 6s linear infinite}
+#lms .hero3 .pt i:nth-child(3n){width:4px;height:4px;background:#FFD54F;box-shadow:0 0 10px 2px rgba(255,213,79,.8);animation-duration:4.5s}
+#lms .hero3 .pt i:nth-child(4n){width:13px;height:13px;background:transparent;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;animation-duration:8s}
+#lms .hero3 .sw{display:block;animation-duration:6s}
+}
+@keyframes wvm{to{background-position:-360px 0,360px 8px}}
+@keyframes aur2{to{transform:translate(190px,80px) scale(1.35)}}
+@keyframes bbl{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(22px,-230px)}}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){#lms .hero3:before,#lms .hero3:after,#lms .hero3 .pt i,#lms .hero3 .sw{animation:none}}
 </style>
 
 <div id="lms"><div class="bg"><span class="aur"></span><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div><div id="view"></div></div>
@@ -678,7 +724,7 @@ async function initFb(){
   fb={...f,...au,db:f.getFirestore(app),auth:au.getAuth(app)};
 }
 
-const S={user:null,role:null,page:'dash',lt:'member',q:'',err:'',ok:'',reg:false,materi:[],tools:[],users:[],progres:[],cfg:{},kred:[],show:{},cf:{materi:'',tools:''},dt:'materi'};
+const S={user:null,role:null,page:'dash',sub:'data',lt:'member',q:'',err:'',ok:'',reg:false,materi:[],tools:[],users:[],progres:[],cfg:{},kred:[],show:{},cf:{materi:'',tools:''},dt:'materi'};
 const ytId=u=>{const m=(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 const gdId=u=>{const m=(u||'').match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);return m?(m[1]||m[2]):''};
 const thumb=u=>{const i=gdId(u);return i?`https://drive.google.com/thumbnail?id=${i}&sz=w800`:(u||'')};
@@ -706,10 +752,23 @@ const empty=t=>`<div class="card empty">${t}</div>`;
 const admin=()=>S.role==='admin';
 const toast=t=>{const e=document.createElement('div');e.className='tt';e.textContent=t;$('#lms').append(e);setTimeout(()=>e.remove(),2800)};
 
+const nHp=h=>(h||'').replace(/[\s.()-]/g,'').replace(/^(\+62|62|0)/,'62');
+const nEm=e=>(e||'').trim().toLowerCase();
+const bentrok=(l,email,hp,id)=>{const o=l.filter(u=>u.id!==id);return email&&o.some(u=>nEm(u.email)===nEm(email))?'Email sudah pernah dipakai daftar':hp&&o.some(u=>nHp(u.hp)===nHp(hp))?'Nomor handphone sudah pernah dipakai daftar':''};
+const kunci=u=>[u.email?'e_'+nEm(u.email):'',u.hp?'h_'+nHp(u.hp):''].filter(k=>k&&!k.includes('/'));
+// Samakan indeks "unik" dengan data member (unik dibaca lebih dulu agar pendaftar baru tidak terhapus)
+async function syncUnik(){
+  if(IS_PREVIEW)return;
+  const ada=new Map((await DB.list('unik')).map(x=>[x.id,x.uid])),mau=new Map();
+  (await DB.list('users')).sort((a,b)=>a.createdAt-b.createdAt).forEach(u=>kunci(u).forEach(k=>{if(!mau.has(k))mau.set(k,u.id)}));
+  for(const [k,uid] of mau)if(ada.get(k)!==uid)await DB.set('unik',k,{uid});
+  for(const k of ada.keys())if(!mau.has(k))await DB.del('unik',k);
+}
 async function loadAll(){
   const [m,t,p,c]=await Promise.all([DB.list('materi'),DB.list('tools'),DB.list('progres'),DB.list('pengaturan')]);
   S.materi=m;S.tools=t;S.progres=p;S.cfg=c.find(x=>x.id==='app')||{};
   S.users=admin()?await DB.list('users'):[];S.kred=admin()?await DB.list('kredensial'):[];
+  if(admin())try{await syncUnik()}catch(e){console.warn('Indeks data ganda belum tersinkron',e)}
 }
 const refresh=async()=>{await loadAll();render()};
 
@@ -790,6 +849,8 @@ function regForm(){
   <p class="rgl">Sudah punya akun? <a data-a="unreg">Masuk di sini</a></p>`;
 }
 const menunggu=u=>u.status==='menunggu';
+const asal=u=>u.sumber||(u.status?'daftar':'admin');
+const grup=u=>menunggu(u)?'konf':asal(u)==='daftar'?'mandiri':'data';
 const navItems=()=>[['dash','home','Dashboard'],['materi','video','Materi'],['tools','tool','Tools'],...(admin()?[['member','users','Member']]:[]),...(admin()?[['set','cog','Pengaturan']]:[])];
 function appView(){
   const n=navItems(),first=!S.sbDone,pend=S.users.filter(menunggu).length,cnt={materi:S.materi.length,tools:S.tools.length,member:S.users.length};S.sbDone=true;
@@ -862,19 +923,16 @@ function dash(){
     mb?['Selesai',my,'check','#FFC107','materi']:['Member',S.users.filter(u=>!menunggu(u)).length,'users','#FFC107','member'],
     mb?['Sisa Materi',nm-my,'book','#2EA84F','materi']:['Materi Selesai',all,'check','#2EA84F','member']];
   const tgl=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const btns=mb?`<button class="btn w" data-a="next">${ic('video',16)}Lanjutkan belajar</button>`
-    :`<button class="btn w" data-a="addMateri">${ic('plus',16)}Tambah materi</button><button class="btn gl" data-a="addTool">${ic('plus',16)}Tambah tools</button>`;
   return `<div class="hero3" id="hero"><div class="pt">${Array.from({length:14},(_,i)=>`<i style="left:${(i*37+11)%97}%;top:${(i*53+7)%91}%;animation-delay:-${(i*.7).toFixed(1)}s"></i>`).join('')}</div><div class="sw"></div>
   <div class="hb"><span class="bg2"><i></i><span>${(h=>h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam')(new Date().getHours())}, ${esc(S.user.nama)}</span></span>
   <h2>${mb?'Lanjutkan <span class="gt">belajar</span> hari ini':'Kelola <span class="gt">konten belajar</span> dengan lebih mudah'}</h2>
-  <p class="ty"><span id="tw" data-p="${esc(JSON.stringify(mb?[`Anda sudah menyelesaikan ${my} dari ${nm} materi`,'Tonton materi video kapan saja','Buka tools skill AI untuk belajar','Tandai materi yang sudah selesai']:['Unggah materi dari YouTube atau Drive','Sematkan konten yang penting','Pantau progres belajar member','Kirim info login lewat email']))}"></span><u></u></p>
-  <div class="ac" style="justify-content:flex-start;flex-wrap:wrap">${btns}</div></div>
+  <p class="ty"><span id="tw" data-p="${esc(JSON.stringify(mb?[`Anda sudah menyelesaikan ${my} dari ${nm} materi`,'Tonton materi video kapan saja','Buka tools skill AI untuk belajar','Tandai materi yang sudah selesai']:['Unggah materi dari YouTube atau Drive','Sematkan konten yang penting','Pantau progres belajar member','Kirim info login lewat email']))}"></span><u></u></p></div>
   <div class="hs">
     <div class="ob o3" style="--d:16;--dl:-1.2s" data-a="hs" data-id="o3"><div class="fl">${svgCap()}</div></div>
     <div class="ob o1" style="--d:32;--dl:0s" data-a="hs" data-id="o1"><div class="fl">${logo3d(124,1)}</div></div>
     <div class="ob o4" style="--d:48;--dl:-2.4s" data-a="hs" data-id="o4"><div class="fl">${svgPlay()}</div></div>
     <div class="ob o2" style="--d:24;--dl:-3.2s" data-a="hs" data-id="o2"><div class="fl">${svgBooks()}</div></div>
-    <div class="ob o5" style="--d:40"><div class="rp"><svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#FFC107" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" data-off="${(263.9*(1-pct/100)).toFixed(1)}" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/><text x="50" y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" data-n="${pct}" data-s="%">0%</text></svg><small>${mb?'Progres Anda':'Penyelesaian'}</small></div></div>
+      <div class="rg2" role="img" aria-label="${mb?'Progres Anda':'Penyelesaian'} ${pct}%"><svg viewBox="0 0 100 100"><defs><linearGradient id="rgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CF0A8"/><stop offset=".55" stop-color="#FFD54F"/><stop offset="1" stop-color="#FF8A65"/></linearGradient></defs><circle class="orb2" cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-dasharray="2 7"/><circle cx="50" cy="50" r="39" fill="rgba(30,18,80,.38)" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="39" fill="none" stroke="url(#rgg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="245" stroke-dashoffset="245" data-off="${(245*(1-pct/100)).toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div><b data-n="${pct}" data-s="%">0%</b><small>${mb?'Progres':'Selesai'}</small></div></div>
   </div></div>
   <div class="grid4">${st.map(x=>`<div class="card stat tl" data-a="nav" data-id="${x[4]}" style="--ac:${x[3]}"><div class="ic" style="background:${x[3]}">${ic(x[2],24)}</div><div><small>${x[0]}</small><b data-n="${x[1]}">0</b></div></div>`).join('')}</div>
   <div class="two"><div class="card"><div class="hd" style="margin-bottom:4px"><h3>Komposisi Konten</h3><div class="tabs sm" style="margin:0;min-width:150px">${[['materi','Materi'],['tools','Tools']].map(t=>`<a data-a="dt" data-id="${t[0]}" class="${S.dt===t[0]?'on':''}">${t[1]}</a>`).join('')}</div></div><small>Arahkan atau klik kategori untuk melihat detail</small><div id="dn">${donut()}</div></div>
@@ -897,17 +955,19 @@ function toolsPg(){
   <div class="ac"><a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${ic('dl',14)}Buka file</a>${admin()?`<button class="ib${x.pin?' on':''}" data-a="pinTool" data-id="${x.id}" title="Sematkan" aria-label="Sematkan">${ic('pin',15)}</button><button class="ib" data-a="editTool" data-id="${x.id}">${ic('edit',15)}</button><button class="ib" data-a="delTool" data-id="${x.id}">${ic('trash',15)}</button>`:''}</div></div>`).join('')}</div>`:empty(S.q?`Tidak ada tools yang cocok dengan ${esc(S.q)}.`:admin()?'Belum ada tools. Klik Tambah Tools untuk mengunggah skill AI.':'Belum ada tools.')}`;
 }
 function memberPg(){
-  const l=S.users.filter(x=>hit(x,['nama','username','email','hp'])).sort((a,b)=>menunggu(b)-menunggu(a)),pw=id=>(S.kred.find(k=>k.id===id)||{}).password,nm=S.materi.length;
-  return `<div class="hd"><h3>Data Member</h3><button class="btn" data-a="addUser">${ic('plus',16)}Tambah Member</button></div>
+  const k=S.sub==='konf',pend=S.users.filter(menunggu).length,l=S.users.filter(x=>grup(x)===S.sub&&hit(x,['nama','username','email','hp'])).sort((a,b)=>b.createdAt-a.createdAt),pw=id=>(S.kred.find(k=>k.id===id)||{}).password,nm=S.materi.length;
+  return `<div class="tabs sm" style="max-width:480px;margin:0 0 14px">${[['data','Dari Admin'],['mandiri','Daftar Sendiri'],['konf','Konfirmasi']].map(t=>`<a data-a="sub" data-id="${t[0]}" class="${S.sub===t[0]?'on':''}">${t[1]} (${S.users.filter(u=>grup(u)===t[0]).length})</a>`).join('')}</div>
+  <div class="hd"><h3>${{data:'Member dari Admin',mandiri:'Member Daftar Sendiri',konf:'Konfirmasi Pendaftaran'}[S.sub]}</h3>${S.sub!=='data'?'':`<button class="btn" data-a="addUser">${ic('plus',16)}Tambah Member</button>`}</div>
   ${l.length?`<div class="mg">${l.map(x=>{
     const p=pw(x.id),v=S.show[x.id],d=S.progres.filter(q=>q.userId===x.id&&q.selesai).length,pc=nm?Math.round(d/nm*100):0,[c1,c2]=CVP[hash(x.username||x.nama)%8],on=x.aktif!==false,w=menunggu(x);
     return `<div class="mcard" style="--c1:${c1};--c2:${c2}"><div class="mh"><div class="mn"><b>${esc(x.nama)}</b></div><span class="stt ${w?'wait':on?'on':''}">${w?'Menunggu':on?'Aktif':'Nonaktif'}</span></div>
+    ${bentrok(S.users,x.email,x.hp,x.id)?`<div class="err">${esc(bentrok(S.users,x.email,x.hp,x.id))}</div>`:''}
     <div class="ir"><span class="il"><i class="ri">${ic('users',13)}</i>Username</span><span class="iv">@${esc(x.username)}</span></div>
     <div class="ir"><span class="il"><i class="ri">${ic('mail',13)}</i>Email</span><span class="iv">${x.email?`<a class="ml" href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:'<span class="mt">Belum diisi</span>'}</span></div>
     <div class="ir"><span class="il"><i class="ri">${ic('phone',13)}</i>No. HP</span><span class="iv">${x.hp?`<a class="ml" href="tel:${esc(x.hp)}">${esc(x.hp)}</a>`:'<span class="mt">Belum diisi</span>'}</span></div>
     <div class="ir"><span class="il"><i class="ri">${ic('eye',13)}</i>Password</span><span class="iv">${p?`<code>${v?esc(p):'••••••••'}</code>`:'<span class="mt">Belum tersimpan, atur ulang lewat Ubah</span>'}</span>${p?`<button class="ib" data-a="eye" data-id="${x.id}" aria-label="Lihat password">${ic(v?'eyeoff':'eye',15)}</button><button class="ib" data-a="cp" data-id="${x.id}" aria-label="Salin password">${ic('copy',15)}</button>`:''}</div>
     <div class="mpg"><div class="lt"><span class="mt">Progres belajar</span><b>${d}/${nm}</b></div><div class="bar"><i style="width:${pc}%;background:linear-gradient(90deg,${c1},${c2})"></i></div></div>
-    <div class="mf">${w?`<button class="mbt ok" data-a="okUser" data-id="${x.id}">${ic('check',14)}Setujui</button><button class="mbt dl" data-a="noUser" data-id="${x.id}">${ic('x',14)}Tolak</button>`:`${x.email?`<button class="mbt" data-a="mail" data-id="${x.id}">${ic('mail',14)}Email</button>`:''}<button class="mbt" data-a="editUser" data-id="${x.id}">${ic('edit',14)}Ubah</button><button class="mbt dl" data-a="delUser" data-id="${x.id}">${ic('trash',14)}Hapus</button>`}</div></div>`}).join('')}</div>`:empty(S.q?`Tidak ada member yang cocok dengan ${esc(S.q)}.`:'Belum ada member. Klik Tambah Member.')}`;
+    <div class="mf">${w?`<button class="mbt ok" data-a="okUser" data-id="${x.id}">${ic('check',14)}Setujui</button><button class="mbt dl" data-a="noUser" data-id="${x.id}">${ic('x',14)}Tolak</button>`:`${x.email?`<button class="mbt" data-a="mail" data-id="${x.id}">${ic('mail',14)}Email</button>`:''}<button class="mbt" data-a="editUser" data-id="${x.id}">${ic('edit',14)}Ubah</button><button class="mbt dl" data-a="delUser" data-id="${x.id}">${ic('trash',14)}Hapus</button>`}</div></div>`}).join('')}</div>`:empty(S.q?`Tidak ada member yang cocok dengan ${esc(S.q)}.`:{data:'Belum ada member dari admin. Klik Tambah Member.',mandiri:'Belum ada member yang mendaftar sendiri.',konf:'Tidak ada pendaftar yang menunggu konfirmasi.'}[S.sub])}`;
 }
 function setPg(){
   return `<div class="two"><div class="card"><h3>Ganti Password</h3><div style="height:8px"></div>
@@ -1020,18 +1080,21 @@ const tform=(x={})=>modal(x.id?'Ubah Tools':'Tambah Tools',[
   x.id?await DB.set('tools',x.id,d):await DB.add('tools',d);await refresh();toast('Tools tersimpan')});
 const uform=(x={})=>modal(x.id?'Ubah Member':'Tambah Member',[
   {k:'nama',l:'Nama lengkap',v:x.nama},{k:'email',l:'Email (opsional)',t:'email',v:x.email,p:'nama@email.com'},{k:'hp',l:'No. Handphone (opsional)',t:'tel',v:x.hp,p:'08xxxxxxxxxx'},
-  ...(x.id?[{k:'aktif',l:'Status',t:'sel',v:x.aktif===false?'0':'1',o:[['1','Aktif'],['0','Nonaktif']]}]:[{k:'username',l:'Username',v:''}]),
+  ...(x.id?[{k:'aktif',l:'Status',t:'sel',v:x.aktif===false?'0':'1',o:[['1','Aktif'],['0','Nonaktif']]},{k:'sumber',l:'Kelompok',t:'sel',v:asal(x),o:[['admin','Dari Admin'],['daftar','Daftar Sendiri']]}]:[{k:'username',l:'Username',v:''}]),
   {k:'password',l:x.id?'Password baru (kosongkan jika tidak diganti)':'Password',t:'password',v:''}],async d=>{
   if(!d.nama)throw new Error('Nama wajib diisi');
   if(d.email&&!/^\S+@\S+\.\S+$/.test(d.email))throw new Error('Format email tidak valid');
-  if(x.id){const u={nama:d.nama,email:d.email,hp:d.hp,aktif:d.aktif==='1'};if(u.aktif)u.status='disetujui';if(d.password){if(d.password.length<6)throw new Error('Password minimal 6 karakter');u.passwordHash=await sha(x.username+':'+d.password);await DB.set('kredensial',x.id,{password:d.password})}await DB.set('users',x.id,u)}
+  d.email=nEm(d.email);d.hp=(d.hp||'').replace(/[\s-]/g,'');
+  const g=bentrok(S.users,d.email,d.hp,x.id);if(g&&(!x.id||d.email!==nEm(x.email)||nHp(d.hp)!==nHp(x.hp)))throw new Error(g);
+  if(x.id){const u={nama:d.nama,email:d.email,hp:d.hp,aktif:d.aktif==='1'};if(u.aktif&&x.status)u.status='disetujui';u.sumber=d.sumber;if(d.password){if(d.password.length<6)throw new Error('Password minimal 6 karakter');u.passwordHash=await sha(x.username+':'+d.password);await DB.set('kredensial',x.id,{password:d.password})}await DB.set('users',x.id,u)}
   else{const un=d.username.toLowerCase();if(!/^[a-z0-9._]{3,}$/.test(un))throw new Error('Username minimal 3 karakter huruf kecil atau angka');
     if(d.password.length<6)throw new Error('Password minimal 6 karakter');if(S.users.some(u=>u.username===un))throw new Error('Username sudah dipakai');
-    const id=await DB.add('users',{nama:d.nama,email:d.email,hp:d.hp,username:un,passwordHash:await sha(un+':'+d.password),aktif:true});await DB.set('kredensial',id,{password:d.password})}
+    const id=await DB.add('users',{nama:d.nama,email:d.email,hp:d.hp,username:un,passwordHash:await sha(un+':'+d.password),aktif:true,sumber:'admin'});await DB.set('kredensial',id,{password:d.password})}
   await refresh();toast('Member tersimpan')});
 
 const act={
-  nav:id=>{S.page=id;S.q='';S.cf={materi:'',tools:''};render();
+  sub:id=>act.nav('member',id),
+  nav:(id,sub)=>{S.sub=['konf','mandiri'].includes(sub)?sub:'data';S.page=id;S.q='';S.cf={materi:'',tools:''};render();
     if(id==='member'&&admin())DB.list('users').then(u=>{const k=a=>a.map(x=>x.id+x.status+x.aktif).sort().join(),ubah=k(u)!==k(S.users);S.users=u;if(ubah&&S.page==='member')render()}).catch(()=>{})},
   hs:id=>{const e=$('#hero .'+id);if(!e)return;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')},
   fs(){const d=document,e=d.documentElement,m='Layar penuh ditolak di sini. Gunakan tombol Buka di tab baru.';if(d.fullscreenElement){d.exitFullscreen();return}if(!e.requestFullscreen){toast(m);return}e.requestFullscreen().catch(()=>toast(m))},
@@ -1054,7 +1117,7 @@ const act={
     try{
       er.textContent='';
       if(!nama||!email||!un||!hp||!pw)throw new Error('Semua kolom wajib diisi');
-      if(!/^\S+@\S+\.\S+$/.test(email))throw new Error('Format email tidak valid');
+      if(!/^[^\s\/]+@[^\s\/]+\.[^\s\/]+$/.test(email))throw new Error('Format email tidak valid');
       if(!/^[a-z0-9._]{3,}$/.test(un))throw new Error('Username minimal 3 karakter: huruf, angka, titik, atau garis bawah');
       if(!/^(\+62|62|0)8\d{7,12}$/.test(hp))throw new Error('Nomor handphone tidak valid, contoh 081234567890');
       if(pw.length<6)throw new Error('Password minimal 6 karakter');
@@ -1063,9 +1126,20 @@ const act={
       if(IS_PREVIEW)ada=mem.users.some(u=>u.username===un);
       else ada=!(await fb.getDocs(fb.query(fb.collection(fb.db,'users'),fb.where('username','==',un)))).empty;
       if(ada)throw new Error('Username sudah dipakai, pilih yang lain');
+      let ganda=IS_PREVIEW?bentrok(mem.users,email,hp):'';
+      if(!IS_PREVIEW){
+        const col=fb.collection(fb.db,'users'),r=nHp(hp).slice(2),cari=(...w)=>fb.getDocs(fb.query(col,fb.where(...w))),unik=k=>fb.getDoc(fb.doc(fb.db,'unik',k));
+        const [a,b,c,d]=await Promise.all([cari('email','==',email),cari('hp','in',['0'+r,'62'+r,'+62'+r]),unik('e_'+email),unik('h_'+nHp(hp))]);
+        ganda=!a.empty||c.exists()?'Email sudah pernah dipakai daftar':!b.empty||d.exists()?'Nomor handphone sudah pernah dipakai daftar':'';
+      }
+      if(ganda)throw new Error(ganda);
       let id;
-      try{id=await DB.add('users',{nama,email,username:un,hp,passwordHash:await sha(un+':'+pw),aktif:false,status:'menunggu'})}
-      catch(e){throw new Error('Pendaftaran gagal dikirim. Hubungi admin.')}
+      const data={nama,email,username:un,hp,passwordHash:await sha(un+':'+pw),aktif:false,status:'menunggu'};
+      try{
+        if(IS_PREVIEW)id=await DB.add('users',data);
+        else{const ref=fb.doc(fb.collection(fb.db,'users')),bt2=fb.writeBatch(fb.db);id=ref.id;
+          bt2.set(ref,{...data,createdAt:Date.now()});kunci(data).forEach(k=>bt2.set(fb.doc(fb.db,'unik',k),{uid:id}));await bt2.commit()}
+      }catch(e){throw new Error('Pendaftaran gagal. Email atau nomor handphone mungkin sudah terdaftar. Hubungi admin.')}
       try{await DB.set('kredensial',id,{password:pw})}catch(e){console.warn('Password tidak tersimpan untuk admin',e)}
       S.reg=false;S.lt='member';S.err='';S.ok='Pendaftaran terkirim. Anda bisa masuk setelah admin menyetujui akun.';render();
     }catch(e){bt.disabled=false;er.textContent=e.message}
