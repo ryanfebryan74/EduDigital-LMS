@@ -838,7 +838,7 @@ function loginView(){
       ${S.ok?`<div class="okm" role="status">${ic('check',16)}<span>${esc(S.ok)}</span></div>`:''}<div class="err" role="alert">${esc(S.err)}</div><button class="btn lgb" data-a="login">Masuk ke akun ${ic('out',17)}</button>
       ${IS_PREVIEW?`<div class="pv"><b>Mode Preview</b>: data hanya di memori.<br>Admin: ${DEMO_ADMIN} / admin123<br>Member: budi / member123</div>`:''}${adm?'':'<p class="rgl">Belum punya akun? <a data-a="reg">Daftar di sini</a></p>'}
     `}</div></div>
-    <div class="l9cp">© ${new Date().getFullYear()} Febryan. Seluruh hak cipta dilindungi.</div></div></div>`;
+    <div class="l9cp">© 2026 Febryan. Seluruh hak cipta dilindungi.</div></div></div>`;
 }
 
 function regForm(){
@@ -859,7 +859,7 @@ function appView(){
   <a class="lo" data-a="logout">${ic('out')}Keluar</a></aside>
   <main class="main m-${S.page}"><div class="top"><div><h2>Selamat datang, ${esc(S.user.nama)}</h2><small>${admin()?'Administrator':'Member'}</small></div>
   ${['materi','tools','member'].includes(S.page)?`<div class="sr">${ic('search',16)}<input id="q" type="search" name="cari-konten" autocomplete="off" readonly autocapitalize="off" spellcheck="false" placeholder="${{materi:'Cari judul, kategori, atau deskripsi materi',tools:'Cari nama, kategori, atau deskripsi tools',member:'Cari nama, username, atau email member'}[S.page]}" value="${esc(S.q)}"></div>`:''}<div class="ac"><div class="clk" id="clk" title="Jam dan tanggal"><span class="ct" id="ck-t"></span><small id="ck-d"></small></div>${fsBtns()}<div class="av">${esc((S.user.nama||'A')[0]).toUpperCase()}</div><button class="ib mo" data-a="logout" aria-label="Keluar">${ic('power',19)}</button></div></div>
-  <div id="pg">${page()}</div><footer class="cp">© ${new Date().getFullYear()} Febryan. Seluruh hak cipta dilindungi.</footer></main>
+  <div id="pg">${page()}</div><footer class="cp">© 2026 Febryan. Seluruh hak cipta dilindungi.</footer></main>
   <nav class="bn">${n.map(i=>`<a data-a="nav" data-id="${i[0]}" class="${S.page===i[0]?'on':''}"><i>${ic(i[1],22)}${i[0]==='member'&&pend?`<em class="nb">${pend}</em>`:''}</i><span>${i[2]}</span></a>`).join('')}</nav></div>`;
 }
 const page=()=>({dash,materi:materiPg,tools:toolsPg,member:admin()?memberPg:dash,set:admin()?setPg:dash}[S.page]||dash)();
